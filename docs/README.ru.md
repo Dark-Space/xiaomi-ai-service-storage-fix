@@ -52,3 +52,14 @@
 | <img src="../assets/screenshots/before.jpg" width="300"> | <img src="../assets/screenshots/after.jpg" width="300"> |
 
 По интерфейсу HyperOS: 40,58 ГБ до и 8,71 ГБ после (разница 31,87 ГБ). Это отдельное измерение, не точная сумма размеров удалённых файлов.
+
+## Инструменты и разработка
+
+- [Инструкция по запуску диагностики](usage.md)
+- [Исходный код сканера](../scripts/scan.py)
+- [История изменений](../CHANGELOG.md)
+- [Автоматические тесты](../.github/workflows/tests.yml)
+
+![Тесты](https://github.com/Dark-Space/xiaomi-ai-service-storage-fix/actions/workflows/tests.yml/badge.svg)
+
+Сканер экспериментальный, работает с локальным каталогом. Интеграция с телефоном, автоматическая очистка и стабильный релиз пока не готовы.

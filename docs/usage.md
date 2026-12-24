@@ -2,7 +2,7 @@
 
 ## Read-only scanner
 
-Requires Python 3.9+ and a locally accessible Taiyi directory (or a local copy). The scanner does not connect to Android automatically and does not delete anything.
+Requires Python 3.12+ and a locally accessible Taiyi directory (or a local copy). The scanner does not connect to Android automatically and does not delete anything.
 
 ```sh
 python scripts/scan.py /path/to/taiyi
@@ -13,7 +13,7 @@ Groups are restricted to the same directory, size and SHA-256. Potential redunda
 
 ## Диагностика
 
-Требуется Python 3.9+ и доступный локальный каталог Taiyi либо его копия. Скрипт не подключается к Android автоматически и ничего не удаляет. Команды запуска приведены выше.
+Требуется Python 3.12+ и доступный локальный каталог Taiyi либо его копия. Скрипт не подключается к Android автоматически и ничего не удаляет. Команды запуска приведены выше.
 
 Группы формируются по каталогу, размеру и SHA-256. Потенциально освобождаемый объём не является разрешением на удаление.
 
@@ -38,6 +38,6 @@ The second command uses shell input redirection (Bash or Windows cmd; not PowerS
 
 ## Scanner limits / Ограничения сканера
 
-The Python scanner skips symlinks, hard-linked files and empty files; hashes only same-directory, same-size candidates. File identity is checked before and after hashing, but this is not an atomic snapshot. Run against a quiescent directory. Android output is raw hashes; it is not a deletion manifest. Directory sizes are in KiB.
+The Python scanner skips symlinks, hard-linked files and empty files; hashes only same-directory, same-size candidates. File metadata is checked before and after hashing; Windows cross-handle comparison uses size and modification time because inode/device metadata may differ between APIs. This is not an atomic snapshot. Run against a quiescent directory. Android output is raw hashes; it is not a deletion manifest. Directory sizes are in KiB.
 
 Python-сканер пропускает символические и жёсткие ссылки, пустые файлы, проверяет только кандидатов одинакового размера в одном каталоге. Проверка изменений не заменяет атомарный снимок. Android-скрипт выдаёт контрольные суммы, а не список разрешённых к удалению файлов.

@@ -47,11 +47,16 @@ def scan(root):
             if identity(p.lstat()) != identity(before):
                 raise RuntimeError(f"File changed before scan: {p}")
             with os.fdopen(os.open(p, flags), "rb") as f:
-                if identity(os.fstat(f.fileno())) != identity(before):
+                opened = os.fstat(f.fileno())
+                # Windows lstat and fstat may report different inode/device metadata.
+                # Compare like with like throughout; also check size and mtime across handles.
+                if (opened.st_size, opened.st_mtime_ns) != (before.st_size, before.st_mtime_ns):
+                    raise RuntimeError(f"File changed before scan: {p}")
+                if os.name != "nt" and identity(opened) != identity(before):
                     raise RuntimeError(f"File changed before scan: {p}")
                 for chunk in iter(lambda: f.read(1024 * 1024), b""):
                     h.update(chunk)
-                if identity(os.fstat(f.fileno())) != identity(before):
+                if identity(os.fstat(f.fileno())) != identity(opened):
                     raise RuntimeError(f"File changed during scan: {p}")
             if identity(p.lstat()) != identity(before):
                 raise RuntimeError(f"File changed during scan: {p}")

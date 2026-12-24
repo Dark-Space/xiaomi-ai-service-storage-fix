@@ -1,5 +1,7 @@
 # Xiaomi AI Service Storage Fix
 
+**English** | [Русский](docs/README.ru.md)
+
 ![Status](https://img.shields.io/badge/status-research-orange)
 ![Root](https://img.shields.io/badge/root-not%20required-green)
 
@@ -26,7 +28,7 @@ All GB values in this table use decimal units.
 ## Documentation
 
 - [Technical investigation](docs/investigation.md)
-- [Russian overview](docs/README.ru.md)
+- [Russian documentation](docs/README.ru.md)
 - [Related independent investigation](https://github.com/drydeuterium/xiaomi-taiyi-problem/issues/1)
 
 ## Safety

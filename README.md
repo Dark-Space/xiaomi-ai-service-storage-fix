@@ -52,3 +52,14 @@ Root cause and recurrence prevention are not yet established. This repository do
 | <img src="assets/screenshots/before.jpg" width="300"> | <img src="assets/screenshots/after.jpg" width="300"> |
 
 HyperOS UI: 40.58 GB before and 8.71 GB after (31.87 GB difference). This is separate from the exact removed file byte count.
+
+## Tools and development
+
+- [Read-only scanner and usage](docs/usage.md)
+- [Scanner source](scripts/scan.py)
+- [Changelog](CHANGELOG.md)
+- [Cross-platform test workflow](.github/workflows/tests.yml)
+
+![Tests](https://github.com/Dark-Space/xiaomi-ai-service-storage-fix/actions/workflows/tests.yml/badge.svg)
+
+The scanner is experimental and operates on a local directory. Device integration, automated cleanup and stable releases are pending.

@@ -44,3 +44,11 @@ Open an issue with your device, complete firmware version, AI Service version, r
 ## Status
 
 Root cause and recurrence prevention are not yet established. This repository documents the observed problem and a cautious mitigation.
+
+## Visual evidence
+
+| Before | After |
+|:---:|:---:|
+| <img src="assets/screenshots/before.jpg" width="300"> | <img src="assets/screenshots/after.jpg" width="300"> |
+
+HyperOS UI: 40.58 GB before and 8.71 GB after (31.87 GB difference). This is separate from the exact removed file byte count.

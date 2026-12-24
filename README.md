@@ -1,2 +1,44 @@
-# xiaomi-ai-service-storage-fix
-Investigation and SHA-256 verified cleanup of duplicate Xiaomi Taiyi AI models on HyperOS.
+# Xiaomi AI Service Storage Fix
+
+![Status](https://img.shields.io/badge/status-research-orange)
+![Root](https://img.shields.io/badge/root-not%20required-green)
+
+Independent investigation of duplicate Taiyi AI model downloads on HyperOS.
+
+## Verified case: POCO F7 Ultra
+
+- HyperOS 4.0.3.0.XOMMIXM.D02 (Global, Android 17)
+- Xiaomi AI Service: 4.2.16_bbd2969_261028_exp
+- Device region: France
+- Package: `com.xiaomi.aiservice`
+
+| Finding | Result |
+|---|---:|
+| Reported app storage | 41.07 GB |
+| Files hashed in four duplicate groups | 277 |
+| Redundant copies identified | 273 |
+| AI Search copies removed | 65 |
+| AI Search file bytes reclaimed | 32.33 GB |
+| Other redundant copies left untouched | 208 |
+
+All GB values in this table use decimal units.
+
+## Documentation
+
+- [Technical investigation](docs/investigation.md)
+- [Russian overview](docs/README.ru.md)
+- [Related independent investigation](https://github.com/drydeuterium/xiaomi-taiyi-problem/issues/1)
+
+## Safety
+
+This is an unofficial research project, not a Xiaomi firmware patch. The cleanup was performed in small batches using shell access through Shizuku, preserving canonical files and distinct SHA-256 hashes. Gallery search returned the same eight results after each batch. Full OCR, reindexing and reboot tests remain outstanding.
+
+Do not delete the entire Taiyi directory or assume that matching filenames imply identical content. No automated deletion tool is released yet.
+
+## Contributing
+
+Open an issue with your device, complete firmware version, AI Service version, region, storage usage and anonymized diagnostic results. Do not upload personal photos, account identifiers or proprietary model binaries.
+
+## Status
+
+Root cause and recurrence prevention are not yet established. This repository documents the observed problem and a cautious mitigation.

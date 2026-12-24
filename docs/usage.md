@@ -35,3 +35,9 @@ adb shell sh -s < scripts/scan-android.sh
 The second command uses shell input redirection (Bash or Windows cmd; not PowerShell). It streams the script without copying model files or deleting anything. Output includes directory sizes and individual SHA-256 hashes, not an automatically approved deletion list. Full hashing can take time.
 
 Подключите авторизованное устройство с отладкой USB. Вторая команда выполняет диагностику непосредственно на телефоне без копирования моделей и удаления файлов. Результат содержит размеры каталогов и контрольные суммы. Для PowerShell используйте cmd или Bash.
+
+## Scanner limits / Ограничения сканера
+
+The Python scanner skips symlinks, hard-linked files and empty files; hashes only same-directory, same-size candidates. File identity is checked before and after hashing, but this is not an atomic snapshot. Run against a quiescent directory. Android output is raw hashes; it is not a deletion manifest. Directory sizes are in KiB.
+
+Python-сканер пропускает символические и жёсткие ссылки, пустые файлы, проверяет только кандидатов одинакового размера в одном каталоге. Проверка изменений не заменяет атомарный снимок. Android-скрипт выдаёт контрольные суммы, а не список разрешённых к удалению файлов.

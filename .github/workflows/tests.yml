@@ -1,14 +1,33 @@
 name: Scanner tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.9', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/scan.py --version
+      - if: runner.os == 'Linux'
+        run: sh -n scripts/scan-android.sh
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.1.0]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish tested diagnostic release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 --target "$GITHUB_SHA" --title "v0.1.0 - Read-only diagnostics" --notes-file docs/RELEASE-0.1.0.md

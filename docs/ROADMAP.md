@@ -2,7 +2,7 @@
 
 ## 0.1: Read-only diagnostics / Диагностика
 - Local Python scanner and Android shell diagnostic.
-- Verify on Windows, Linux, macOS and a real Android device.
+- Real Android read-only scan completed; cross-platform CI gates the diagnostic release.
 - Collect anonymized reports from different firmware versions.
 
 ## 0.2: Controlled cleanup / Контролируемая очистка
@@ -16,7 +16,7 @@
 ## 1.0: Stable release / Стабильный релиз
 - Verify recurrence monitoring and recovery.
 - Document tested devices and known limitations.
-- Choose a license with the repository owner.
+- MIT license approved and added.
 - Publish only after acceptance tests pass.
 
 No automated deletion is currently supported. Автоматическое удаление пока не поддерживается.

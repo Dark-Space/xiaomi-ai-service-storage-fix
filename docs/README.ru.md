@@ -2,7 +2,7 @@
 
 [English](../README.md) | **Русский**
 
-![Статус](https://img.shields.io/badge/status-research-orange)
+![Статус](https://img.shields.io/badge/status-diagnostics-blue)
 ![Root](https://img.shields.io/badge/root-not%20required-green)
 
 Независимое исследование накопления дубликатов AI-моделей Taiyi на HyperOS.
@@ -62,4 +62,4 @@
 
 ![Тесты](https://github.com/Dark-Space/xiaomi-ai-service-storage-fix/actions/workflows/tests.yml/badge.svg)
 
-Сканер экспериментальный, работает с локальным каталогом. Интеграция с телефоном, автоматическая очистка и стабильный релиз пока не готовы.
+Локальный сканер и диагностика через ADB работают без удаления файлов. См. [повторную проверку телефона](device-validation.md), [описание версии 0.1.0](RELEASE-0.1.0.md) и [лицензию MIT](../LICENSE). Автоматическая очистка и стабильный релиз исправления пока не готовы.

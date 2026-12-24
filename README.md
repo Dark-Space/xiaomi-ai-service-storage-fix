@@ -2,7 +2,7 @@
 
 **English** | [Русский](docs/README.ru.md)
 
-![Status](https://img.shields.io/badge/status-research-orange)
+![Status](https://img.shields.io/badge/status-diagnostics-blue)
 ![Root](https://img.shields.io/badge/root-not%20required-green)
 
 Independent investigation of duplicate Taiyi AI model downloads on HyperOS.
@@ -62,4 +62,4 @@ HyperOS UI: 40.58 GB before and 8.71 GB after (31.87 GB difference). This is sep
 
 ![Tests](https://github.com/Dark-Space/xiaomi-ai-service-storage-fix/actions/workflows/tests.yml/badge.svg)
 
-The scanner is experimental and operates on a local directory. Device integration, automated cleanup and stable releases are pending.
+The local scanner and direct ADB diagnostic are read-only. See the [device validation](docs/device-validation.md), [release notes](docs/RELEASE-0.1.0.md), and [MIT license](LICENSE). Automated cleanup and a stable mitigation release remain pending.

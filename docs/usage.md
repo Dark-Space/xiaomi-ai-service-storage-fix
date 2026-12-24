@@ -22,3 +22,16 @@ Groups are restricted to the same directory, size and SHA-256. Potential redunda
 Automated cleanup is not released. Before any manual experiment, preserve a verified backup, retain canonical files and distinct hashes, check for active downloads, and verify AI functionality after each small batch. Stop on errors.
 
 Автоматическая очистка пока не выпущена. Перед ручным экспериментом необходима проверенная резервная копия, сохранение оригиналов и уникальных моделей, проверка активных загрузок и AI-функций после каждой небольшой партии. При ошибках остановитесь.
+
+## Android via ADB / Android через ADB
+
+Connect an authorized device with USB debugging enabled. From the repository directory:
+
+```sh
+adb devices
+adb shell sh -s < scripts/scan-android.sh
+```
+
+The second command uses shell input redirection (Bash or Windows cmd; not PowerShell). It streams the script without copying model files or deleting anything. Output includes directory sizes and individual SHA-256 hashes, not an automatically approved deletion list. Full hashing can take time.
+
+Подключите авторизованное устройство с отладкой USB. Вторая команда выполняет диагностику непосредственно на телефоне без копирования моделей и удаления файлов. Результат содержит размеры каталогов и контрольные суммы. Для PowerShell используйте cmd или Bash.
